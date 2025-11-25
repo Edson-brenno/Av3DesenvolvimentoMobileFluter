@@ -7,6 +7,10 @@ import '../../domain/usecases/add_lesson_usecase.dart';
 import '../../domain/usecases/update_lesson_usecase.dart';
 import '../../domain/usecases/delete_lesson_usecase.dart';
 
+/// Provider that exposes lesson CRUD operations to the UI.
+///
+/// It coordinates `LessonRepositoryImpl` and usecases and keeps a local
+/// cache (`_items`) to be consumed by widgets.
 class LessonProvider extends ChangeNotifier {
   late final LessonRepositoryImpl _repo;
   late final GetAllLessonsUseCase _getAll;

@@ -5,6 +5,13 @@ import '../../domain/usecases/sign_in_usecase.dart';
 import '../../domain/usecases/sign_up_usecase.dart';
 import '../../domain/usecases/sign_out_usecase.dart';
 
+/// `AuthProvider` is a thin ChangeNotifier that coordinates authentication
+/// usecases and exposes simple state to the UI (signed-in status and loading).
+///
+/// Responsibilities:
+/// - Hold the authentication state used by the app.
+/// - Expose `signIn`, `signUp` and `signOut` methods which call corresponding usecases.
+/// - Notify listeners when authentication state changes.
 class AuthProvider extends ChangeNotifier {
   late final AuthRepositoryImpl _repo;
   late final SignInUseCase _signIn;

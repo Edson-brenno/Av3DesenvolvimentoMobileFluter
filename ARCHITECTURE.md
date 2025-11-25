@@ -12,3 +12,23 @@ Key responsibilities:
 - Providers (in `presentation/providers`) orchestrate use-cases and notify the UI.
 
 This scaffold is intentionally small so you can extend it with UseCase classes, more robust error handling, and unit tests.
+
+Guidelines & responsibilities
+
+- Keep SDK-specific code out of `domain/` — domain classes must be pure Dart and easy to test.
+- Keep side-effects in `data/` (network, DB, file system).
+- Providers in `presentation/` should only coordinate usecases and transform results for widgets.
+
+Example flow (Sign-in):
+
+1. `LoginScreen` calls `AuthProvider.signIn(email, password)`.
+2. `AuthProvider` calls `SignInUseCase`.
+3. `SignInUseCase` uses `AuthRepository` interface.
+4. `AuthRepositoryImpl` (in `data/`) uses `FirebaseAuthService` to call Firebase SDK.
+5. Result flows back to provider and UI updates.
+
+Testing tips
+
+- Unit-test usecases by mocking the repository interface.
+- Unit-test providers by injecting fake repositories or by initializing providers with test boxes (Hive supports in-memory boxes).
+

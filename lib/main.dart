@@ -56,6 +56,8 @@ class RootRouter extends StatelessWidget {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
+    // Decide route based on auth state. Keep this simple — routing can be
+    // replaced later with a navigation manager or RouterDelegate.
     return auth.isSignedIn ? const HomeScreen() : const LoginScreen();
   }
 }
