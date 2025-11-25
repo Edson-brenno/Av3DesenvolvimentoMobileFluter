@@ -13,8 +13,17 @@ import 'data/models/lesson.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  try {
+    await Firebase.initializeApp();
+  } catch (e, st) {
+    // If Firebase is not configured on the platform (e.g. missing
+    // google-services.json / values.xml on Android), avoid crashing the
+    // app during local development or tests. Use FlutterFire CLI to
+    // generate proper configuration (see README or follow-up instructions).
+    debugPrint('Firebase.initializeApp() failed — continuing without Firebase: $e\n$st');
+  }
   await Hive.initFlutter();
+  await Hive.openBox('auth_box');
   Hive.registerAdapter(VocabAdapter());
   Hive.registerAdapter(LessonAdapter());
   await Hive.openBox<Vocab>('vocab_box');
@@ -30,7 +39,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => AuthProvider(useLocalAuth: true)),
         ChangeNotifierProvider(create: (_) => VocabProvider(Hive.box('vocab_box'))),
         ChangeNotifierProvider(create: (_) => LessonProvider(Hive.box('lessons_box'))),
       ],

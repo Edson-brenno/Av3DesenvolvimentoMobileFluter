@@ -51,11 +51,13 @@ class _SignupScreenState extends State<SignupScreen> {
                   : ElevatedButton(
                       onPressed: () async {
                         if (_formKey.currentState?.validate() ?? false) {
+                          final navigator = Navigator.of(context);
+                          final messenger = ScaffoldMessenger.of(context);
                           try {
                             await auth.signUp(_emailCtrl.text.trim(), _passCtrl.text);
-                            Navigator.of(context).pop();
+                            navigator.pop();
                           } catch (e) {
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Signup failed: $e')));
+                            messenger.showSnackBar(SnackBar(content: Text('Signup failed: $e')));
                           }
                         }
                       },

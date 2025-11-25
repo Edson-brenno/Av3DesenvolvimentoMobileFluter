@@ -52,10 +52,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   : ElevatedButton(
                       onPressed: () async {
                         if (_formKey.currentState?.validate() ?? false) {
+                          final messenger = ScaffoldMessenger.of(context);
                           try {
                             await auth.signIn(_emailCtrl.text.trim(), _passCtrl.text);
                           } catch (e) {
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Login failed: $e')));
+                            messenger.showSnackBar(SnackBar(content: Text('Login failed: $e')));
                           }
                         }
                       },
