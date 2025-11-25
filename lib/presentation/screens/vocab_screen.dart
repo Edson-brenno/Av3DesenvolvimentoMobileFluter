@@ -1,27 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:provider/provider.dart';
 import '../../data/models/vocab.dart';
+import '../providers/vocab_provider.dart';
 
-class VocabScreen extends StatefulWidget {
+class VocabScreen extends StatelessWidget {
   const VocabScreen({super.key});
 
-  @override
-  State<VocabScreen> createState() => _VocabScreenState();
-}
-
-class _VocabScreenState extends State<VocabScreen> {
-  late Box<Vocab> box;
-
-  @override
-  void initState() {
-    super.initState();
-    box = Hive.box<Vocab>('vocab_box');
-  }
-
-  Future<void> _addVocab() async {
+  Future<void> _showAddDialog(BuildContext context) async {
     final wordCtrl = TextEditingController();
     final meaningCtrl = TextEditingController();
     final exampleCtrl = TextEditingController();
+    final provider = Provider.of<VocabProvider>(context, listen: false);
 
     await showDialog(
       context: context,
@@ -40,77 +29,72 @@ class _VocabScreenState extends State<VocabScreen> {
           ElevatedButton(
               onPressed: () {
                 final v = Vocab(word: wordCtrl.text.trim(), meaning: meaningCtrl.text.trim(), example: exampleCtrl.text.trim());
-                box.add(v);
+                provider.add(v);
                 Navigator.pop(context);
               },
               child: const Text('Add'))
         ],
       ),
     );
-    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<VocabProvider>(context);
+    if (provider.loading) return const Center(child: CircularProgressIndicator());
+
+    if (provider.items.isEmpty) {
+      return Scaffold(
+        body: const Center(child: Text('No vocabulary yet. Add some.')),
+        floatingActionButton: FloatingActionButton(onPressed: () => _showAddDialog(context), child: const Icon(Icons.add)),
+      );
+    }
+
     return Scaffold(
-      body: ValueListenableBuilder(
-        valueListenable: box.listenable(),
-        builder: (context, Box<Vocab> b, _) {
-          if (b.isEmpty) {
-            return const Center(child: Text('No vocabulary yet. Add some.'));
-          }
-          return ListView.builder(
-            padding: const EdgeInsets.all(12),
-            itemCount: b.length,
-            itemBuilder: (context, idx) {
-              final v = b.getAt(idx)!;
-              return Card(
-                child: ListTile(
-                  title: Text(v.word),
-                  subtitle: Text(v.meaning),
-                  trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                    IconButton(
-                        icon: const Icon(Icons.edit),
-                        onPressed: () async {
-                          final w = TextEditingController(text: v.word);
-                          final m = TextEditingController(text: v.meaning);
-                          final e = TextEditingController(text: v.example);
-                          await showDialog(
-                              context: context,
-                              builder: (_) => AlertDialog(
-                                    title: const Text('Edit'),
-                                    content: Column(mainAxisSize: MainAxisSize.min, children: [
-                                      TextField(controller: w, decoration: const InputDecoration(labelText: 'Word')),
-                                      TextField(controller: m, decoration: const InputDecoration(labelText: 'Meaning')),
-                                      TextField(controller: e, decoration: const InputDecoration(labelText: 'Example')),
-                                    ]),
-                                    actions: [
-                                      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-                                      ElevatedButton(
-                                          onPressed: () {
-                                            v.word = w.text.trim();
-                                            v.meaning = m.text.trim();
-                                            v.example = e.text.trim();
-                                            v.save();
-                                            Navigator.pop(context);
-                                          },
-                                          child: const Text('Save'))
-                                    ],
-                                  ));
-                        }),
-                    IconButton(
-                        icon: const Icon(Icons.delete),
-                        onPressed: () {
-                          v.delete();
-                        })
-                  ]),
-                ),
-              );
-            },
+      body: ListView.builder(
+        padding: const EdgeInsets.all(12),
+        itemCount: provider.items.length,
+        itemBuilder: (context, idx) {
+          final v = provider.items[idx];
+          return Card(
+            child: ListTile(
+              title: Text(v.word),
+              subtitle: Text(v.meaning),
+              trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                IconButton(
+                    icon: const Icon(Icons.edit),
+                    onPressed: () async {
+                      final w = TextEditingController(text: v.word);
+                      final m = TextEditingController(text: v.meaning);
+                      final e = TextEditingController(text: v.example);
+                      await showDialog(
+                          context: context,
+                          builder: (_) => AlertDialog(
+                                title: const Text('Edit'),
+                                content: Column(mainAxisSize: MainAxisSize.min, children: [
+                                  TextField(controller: w, decoration: const InputDecoration(labelText: 'Word')),
+                                  TextField(controller: m, decoration: const InputDecoration(labelText: 'Meaning')),
+                                  TextField(controller: e, decoration: const InputDecoration(labelText: 'Example')),
+                                ]),
+                                actions: [
+                                  TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+                                  ElevatedButton(
+                                      onPressed: () {
+                                        final nv = Vocab(word: w.text.trim(), meaning: m.text.trim(), example: e.text.trim());
+                                        provider.update(idx, nv);
+                                        Navigator.pop(context);
+                                      },
+                                      child: const Text('Save'))
+                                ],
+                              ));
+                    }),
+                IconButton(icon: const Icon(Icons.delete), onPressed: () => provider.delete(idx))
+              ]),
+            ),
           );
         },
       ),
-      floatingActionButton: FloatingActionButton(onPressed: _addVocab, child: const Icon(Icons.add)),
+      floatingActionButton: FloatingActionButton(onPressed: () => _showAddDialog(context), child: const Icon(Icons.add)),
     );
   }
 }
