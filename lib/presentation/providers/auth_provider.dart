@@ -1,13 +1,23 @@
 import 'package:flutter/material.dart';
 import '../../data/services/firebase_auth_service.dart';
 import '../../data/repositories/auth_repository_impl.dart';
+import '../../domain/usecases/sign_in_usecase.dart';
+import '../../domain/usecases/sign_up_usecase.dart';
+import '../../domain/usecases/sign_out_usecase.dart';
 
 class AuthProvider extends ChangeNotifier {
-  final _repo = AuthRepositoryImpl(FirebaseAuthService());
+  late final AuthRepositoryImpl _repo;
+  late final SignInUseCase _signIn;
+  late final SignUpUseCase _signUp;
+  late final SignOutUseCase _signOut;
+
   bool _isLoading = true;
 
   AuthProvider() {
-    // Check current user at start
+    _repo = AuthRepositoryImpl(FirebaseAuthService());
+    _signIn = SignInUseCase(_repo);
+    _signUp = SignUpUseCase(_repo);
+    _signOut = SignOutUseCase(_repo);
     _initialize();
   }
 
@@ -25,7 +35,7 @@ class AuthProvider extends ChangeNotifier {
   Future<void> signIn(String email, String password) async {
     _isLoading = true;
     notifyListeners();
-    await _repo.signIn(email, password);
+    await _signIn.call(email, password);
     _isLoading = false;
     notifyListeners();
   }
@@ -33,13 +43,13 @@ class AuthProvider extends ChangeNotifier {
   Future<void> signUp(String email, String password) async {
     _isLoading = true;
     notifyListeners();
-    await _repo.signUp(email, password);
+    await _signUp.call(email, password);
     _isLoading = false;
     notifyListeners();
   }
 
   Future<void> signOut() async {
-    await _repo.signOut();
+    await _signOut.call();
     notifyListeners();
   }
 }
