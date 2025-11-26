@@ -22,6 +22,8 @@ Future<void> main() async {
   await Hive.openBox('auth_box');
   Hive.registerAdapter(VocabAdapter());
   Hive.registerAdapter(LessonAdapter());
+  // Box used to map persisted item keys to their owner email
+  await Hive.openBox('ownership_box');
   await Hive.openBox<Vocab>('vocab_box');
   await Hive.openBox<Lesson>('lessons_box');
 
@@ -36,8 +38,14 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider(useLocalAuth: true)),
-        ChangeNotifierProvider(create: (_) => VocabProvider(Hive.box('vocab_box'))),
-        ChangeNotifierProvider(create: (_) => LessonProvider(Hive.box('lessons_box'))),
+        ChangeNotifierProxyProvider<AuthProvider, VocabProvider>(
+          create: (_) => VocabProvider(Hive.box('vocab_box')),
+          update: (_, auth, provider) => provider!..setCurrentEmailGetter(() => auth.userEmail),
+        ),
+        ChangeNotifierProxyProvider<AuthProvider, LessonProvider>(
+          create: (_) => LessonProvider(Hive.box('lessons_box')),
+          update: (_, auth, provider) => provider!..setCurrentEmailGetter(() => auth.userEmail),
+        ),
       ],
       child: MaterialApp(
         title: 'LearnEnglish (Busuu-like)',
