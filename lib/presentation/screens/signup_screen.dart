@@ -25,7 +25,7 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget build(BuildContext context) {
     final auth = Provider.of<AuthProvider>(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Create account')),
+      appBar: AppBar(title: const Text('Criar conta')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Form(
@@ -36,12 +36,12 @@ class _SignupScreenState extends State<SignupScreen> {
                 controller: _emailCtrl,
                 decoration: const InputDecoration(labelText: 'Email'),
                 keyboardType: TextInputType.emailAddress,
-                validator: (v) => (v == null || !v.contains('@')) ? 'Invalid email' : null,
+                validator: (v) => (v == null || !v.contains('@')) ? 'Email errado' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _passCtrl,
-                decoration: const InputDecoration(labelText: 'Password'),
+                decoration: const InputDecoration(labelText: 'Senha'),
                 obscureText: true,
                 validator: (v) => (v == null || v.length < 6) ? 'Min 6 chars' : null,
               ),
@@ -57,11 +57,11 @@ class _SignupScreenState extends State<SignupScreen> {
                             await auth.signUp(_emailCtrl.text.trim(), _passCtrl.text);
                             navigator.pop();
                           } catch (e) {
-                            messenger.showSnackBar(SnackBar(content: Text('Signup failed: $e')));
+                            messenger.showSnackBar(SnackBar(content: Text('Falha no cadastro: $e')));
                           }
                         }
                       },
-                      child: const Text('Create'),
+                      child: const Text('Criar conta'),
                     ),
             ],
           ),

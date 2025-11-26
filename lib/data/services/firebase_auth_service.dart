@@ -1,8 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
-/// Thin wrapper around `FirebaseAuth` to keep Firebase usage centralized
-/// and easy to mock in tests. This class exposes only the methods the app
-/// needs (sign-up, sign-in, sign-out, and current user access).
 class FirebaseAuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
 

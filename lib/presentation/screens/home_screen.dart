@@ -21,7 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final auth = Provider.of<AuthProvider>(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('LearnEnglish'),
+        title: const Text('Aprender Inglês'),
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
@@ -36,8 +36,8 @@ class _HomeScreenState extends State<HomeScreen> {
         currentIndex: _index,
         onTap: (i) => setState(() => _index = i),
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: 'Lessons'),
-          BottomNavigationBarItem(icon: Icon(Icons.list), label: 'Vocab'),
+          BottomNavigationBarItem(icon: Icon(Icons.menu_book), label: 'Aulas'),
+          BottomNavigationBarItem(icon: Icon(Icons.list), label: 'Vocabulário'),
         ],
       ),
     );

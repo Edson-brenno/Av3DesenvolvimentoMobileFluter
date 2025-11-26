@@ -37,18 +37,18 @@ class _LessonPlayerState extends State<LessonPlayer> {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: const Text('Results'),
+        title: const Text('Resultados'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Score: $_correct / $total'),
+            Text('Pontuação: $_correct / $total'),
           ],
         ),
         actions: [
           ElevatedButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Close'),
+            child: const Text('Fechar'),
           )
         ],
       ),
@@ -64,16 +64,16 @@ class _LessonPlayerState extends State<LessonPlayer> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Difficulty: ${widget.lesson.difficulty}', style: Theme.of(context).textTheme.bodyLarge),
+            Text('Dificuldade: ${widget.lesson.difficulty}', style: Theme.of(context).textTheme.bodyLarge),
             const SizedBox(height: 12),
-            Expanded(child: SingleChildScrollView(child: Text(widget.lesson.content.isEmpty ? 'No content for this lesson.' : widget.lesson.content))),
+            Expanded(child: SingleChildScrollView(child: Text(widget.lesson.content.isEmpty ? 'Sem conteúdo para esta aula.' : widget.lesson.content))),
             const SizedBox(height: 12),
             Row(
               children: [
                 ElevatedButton.icon(
                   onPressed: widget.lesson.completed ? null : () => _complete(),
                   icon: const Icon(Icons.check),
-                  label: Text(widget.lesson.completed ? 'Completed' : 'Mark Completed'),
+                  label: Text(widget.lesson.completed ? 'Concluído' : 'Marcar como Concluído'),
                 ),
               ],
             )
@@ -82,10 +82,10 @@ class _LessonPlayerState extends State<LessonPlayer> {
             // Q&A flow
             if (widget.lesson.questions.isNotEmpty) ...[
               const Divider(),
-              Text('Questions', style: Theme.of(context).textTheme.titleMedium),
+              Text('Perguntas', style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 8),
               Text(widget.lesson.questions[_currentQuestion].question),
-              TextField(controller: _answerCtrl, decoration: const InputDecoration(labelText: 'Your answer')),
+              TextField(controller: _answerCtrl, decoration: const InputDecoration(labelText: 'Sua resposta')),
               const SizedBox(height: 8),
               Row(children: [
                 ElevatedButton(
@@ -101,9 +101,9 @@ class _LessonPlayerState extends State<LessonPlayer> {
                       _complete(viaQuestions: true);
                     }
                   },
-                  child: const Text('Submit')),
+                  child: const Text('Enviar Resposta'),),
                 const SizedBox(width: 12),
-                Text('Progress: ${_currentQuestion + 1}/${widget.lesson.questions.length}'),
+                Text('Progresso: ${_currentQuestion + 1}/${widget.lesson.questions.length}'),
               ])
             ]
           ],

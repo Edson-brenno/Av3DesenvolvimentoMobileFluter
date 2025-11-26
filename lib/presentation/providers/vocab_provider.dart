@@ -7,10 +7,6 @@ import '../../domain/usecases/add_vocab_usecase.dart';
 import '../../domain/usecases/update_vocab_usecase.dart';
 import '../../domain/usecases/delete_vocab_usecase.dart';
 
-/// Provider that exposes vocabulary CRUD operations to the UI.
-///
-/// Internally it uses `VocabRepositoryImpl` and a set of usecases so the
-/// presentation layer remains thin and focused on state management.
 class VocabProvider extends ChangeNotifier {
   late final VocabRepositoryImpl _repo;
   late final GetAllVocabUseCase _getAll;

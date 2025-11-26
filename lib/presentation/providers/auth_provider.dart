@@ -54,26 +54,16 @@ class AuthProvider extends ChangeNotifier {
     SignOutUseCase? signOutUseCase,
     bool useLocalAuth = false,
   }) {
-    // If usecases are provided, avoid creating the Firebase-backed repo so
-    // tests can inject mocks without requiring Firebase initialization.
+    
     if (useLocalAuth) {
-      // Local auth path: use Hive box `auth_box` to persist a single user
-      // (for development/demo). The provider implements signIn/signUp
-      // directly against the box below.
-      // For local mode we don't use the Firebase-backed repo for actual
-      // operations, but keep the usecases available if unit tests inject them.
-      // Avoid creating Firebase-backed services when running in local
-      // auth mode (this prevents referencing `FirebaseAuth.instance`
-      // when Firebase isn't configured). Provide a lightweight no-op
-      // repository as the default for the usecases so tests or injected
-      // usecases can still be used without touching Firebase.
+      
       _signIn = signInUseCase ?? SignInUseCase(_NoOpAuthRepository());
       _signUp = signUpUseCase ?? SignUpUseCase(_NoOpAuthRepository());
       _signOut = signOutUseCase ?? SignOutUseCase(_NoOpAuthRepository());
       _useLocal = true;
       _authBox = Hive.box('auth_box');
-      // Normalize any legacy/invalid entries in the box so further reads
-      // won't raise cast errors. Writes are non-blocking here.
+      
+
       _normalizeUsersInBox();
       final stored = _authBox?.get('current_user') as Map<dynamic, dynamic>?;
       if (stored != null) {
@@ -101,11 +91,7 @@ class AuthProvider extends ChangeNotifier {
   bool _localSignedIn = false;
   String? _localEmail;
 
-  // Normalize/migrate the `users` and `current_user` entries in the Hive
-  // `auth_box`. This function tolerates Map<dynamic,dynamic> shapes and
-  // converts them to Map<String, Map<String,String>>. It also removes
-  // invalid or empty entries. Operations that write to Hive are fired
-  // without awaiting so this can be called from the constructor.
+
   void _normalizeUsersInBox() {
     try {
       final raw = _authBox?.get('users');
@@ -129,14 +115,13 @@ class AuthProvider extends ChangeNotifier {
       }
 
       if (normalized.isEmpty) {
-        // Remove the key if nothing valid remains.
+        
         _authBox?.delete('users');
       } else {
-        // Overwrite with a normalized shape.
+        
         _authBox?.put('users', normalized);
       }
 
-      // Ensure current_user points to a known user; otherwise remove it.
       final current = _authBox?.get('current_user');
       if (current is Map) {
         final email = current['email']?.toString();
@@ -149,8 +134,6 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  // Safely read the nested users map from Hive, converting any
-  // Map<dynamic, dynamic> shapes into Map<String, Map<String, String>>.
   Map<String, Map<String, String>> _readUsersFromBox() {
     final raw = _authBox?.get('users');
     if (raw is Map) {
@@ -177,7 +160,6 @@ class AuthProvider extends ChangeNotifier {
   String? get userEmail => _useLocal ? _localEmail : _repo?.currentUser?.email;
 
   Future<void> _initialize() async {
-    // small delay to allow Firebase to settle
     await Future.delayed(const Duration(milliseconds: 200));
     _isLoading = false;
     notifyListeners();
@@ -188,7 +170,6 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
     try {
         if (_useLocal) {
-          // Local auth using the multi-user 'users' map created in signUp.
           final users = _readUsersFromBox();
           final entry = users[email];
           if (entry == null) throw Exception('Invalid credentials');
@@ -215,8 +196,6 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
     try {
         if (_useLocal) {
-          // Multi-user local auth: store users map under key 'users'. Each user
-          // is stored as {salt, hash} and we store a 'current_user' for session.
           final users = _readUsersFromBox();
           final salt = _generateSalt();
           final hash = _hashPassword(salt, password);

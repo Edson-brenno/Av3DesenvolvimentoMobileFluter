@@ -15,17 +15,17 @@ class VocabScreen extends StatelessWidget {
     await showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Add Vocabulary'),
+        title: const Text('Adicionar Vocabulário'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: wordCtrl, decoration: const InputDecoration(labelText: 'Word')),
-            TextField(controller: meaningCtrl, decoration: const InputDecoration(labelText: 'Meaning')),
-            TextField(controller: exampleCtrl, decoration: const InputDecoration(labelText: 'Example')),
+            TextField(controller: wordCtrl, decoration: const InputDecoration(labelText: 'Palavra')),
+            TextField(controller: meaningCtrl, decoration: const InputDecoration(labelText: 'Significado')),
+            TextField(controller: exampleCtrl, decoration: const InputDecoration(labelText: 'Exemplo')),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
           ElevatedButton(
               onPressed: () {
                 final v = Vocab(word: wordCtrl.text.trim(), meaning: meaningCtrl.text.trim(), example: exampleCtrl.text.trim());
@@ -45,7 +45,7 @@ class VocabScreen extends StatelessWidget {
 
     if (provider.items.isEmpty) {
       return Scaffold(
-        body: const Center(child: Text('No vocabulary yet. Add some.')),
+        body: const Center(child: Text('Nenhum vocabulário ainda. Adicione alguns.')),
         floatingActionButton: FloatingActionButton(onPressed: () => _showAddDialog(context), child: const Icon(Icons.add)),
       );
     }
@@ -70,21 +70,21 @@ class VocabScreen extends StatelessWidget {
                       await showDialog(
                           context: context,
                           builder: (_) => AlertDialog(
-                                title: const Text('Edit'),
+                                title: const Text('Editar Vocabulário'),
                                 content: Column(mainAxisSize: MainAxisSize.min, children: [
-                                  TextField(controller: w, decoration: const InputDecoration(labelText: 'Word')),
-                                  TextField(controller: m, decoration: const InputDecoration(labelText: 'Meaning')),
-                                  TextField(controller: e, decoration: const InputDecoration(labelText: 'Example')),
+                                  TextField(controller: w, decoration: const InputDecoration(labelText: 'Palavra')),
+                                  TextField(controller: m, decoration: const InputDecoration(labelText: 'Significado')),
+                                  TextField(controller: e, decoration: const InputDecoration(labelText: 'Exemplo')),
                                 ]),
                                 actions: [
-                                  TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+                                  TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
                                   ElevatedButton(
                                       onPressed: () {
                                         final nv = Vocab(word: w.text.trim(), meaning: m.text.trim(), example: e.text.trim());
                                         provider.update(idx, nv);
                                         Navigator.pop(context);
                                       },
-                                      child: const Text('Save'))
+                                      child: const Text('Salvar'))
                                 ],
                               ));
                     }),

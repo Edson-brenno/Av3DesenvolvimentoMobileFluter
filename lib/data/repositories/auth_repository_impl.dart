@@ -5,11 +5,7 @@ import '../services/firebase_auth_service.dart';
 class AuthRepositoryImpl implements AuthRepository {
   final FirebaseAuthService _service;
 
-  /// Implementation of `AuthRepository` that delegates to `FirebaseAuthService`.
-  ///
-  /// Keeping this as a simple delegator makes it trivial to replace the
-  /// implementation later (for tests or different backends) while keeping
-  /// the domain layer unchanged.
+
   AuthRepositoryImpl(this._service);
 
   @override

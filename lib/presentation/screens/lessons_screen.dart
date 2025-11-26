@@ -20,15 +20,15 @@ class LessonsScreen extends StatelessWidget {
       await showDialog(
         context: context,
         builder: (_) => AlertDialog(
-          title: const Text('Add Question'),
+          title: const Text('Adicionar Pergunta'),
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              TextField(controller: qCtrl, decoration: const InputDecoration(labelText: 'Question')),
-              TextField(controller: aCtrl, decoration: const InputDecoration(labelText: 'Answer')),
+              TextField(controller: qCtrl, decoration: const InputDecoration(labelText: 'Pergunta')),
+              TextField(controller: aCtrl, decoration: const InputDecoration(labelText: 'Resposta')),
             ]),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
             ElevatedButton(
                 onPressed: () {
                   final q = qCtrl.text.trim();
@@ -38,7 +38,7 @@ class LessonsScreen extends StatelessWidget {
                   }
                   Navigator.pop(context);
                 },
-                child: const Text('Add'))
+                child: const Text('Adicionar'))
           ],
         ),
       );
@@ -47,14 +47,14 @@ class LessonsScreen extends StatelessWidget {
     await showDialog(
       context: context,
       builder: (context) => StatefulBuilder(builder: (context, setState) => AlertDialog(
-        title: const Text('Add Lesson'),
+        title: const Text('Adicionar Aula'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: titleCtrl, decoration: const InputDecoration(labelText: 'Title')),
-            TextField(controller: contentCtrl, decoration: const InputDecoration(labelText: 'Content')),
+            TextField(controller: titleCtrl, decoration: const InputDecoration(labelText: 'Título')),
+            TextField(controller: contentCtrl, decoration: const InputDecoration(labelText: 'Conteúdo')),
             Row(children: [
-              const Text('Difficulty:'),
+              const Text('Dificuldade:'),
               const SizedBox(width: 8),
               Expanded(
                 child: ValueListenableBuilder<int>(
@@ -65,9 +65,9 @@ class LessonsScreen extends StatelessWidget {
             ]),
             const SizedBox(height: 8),
             Row(children: [
-              ElevatedButton.icon(onPressed: () async { await addQuestionDialog(); setState(() {}); }, icon: const Icon(Icons.add), label: const Text('Add Question')),
+              ElevatedButton.icon(onPressed: () async { await addQuestionDialog(); setState(() {}); }, icon: const Icon(Icons.add), label: const Text('Adicionar Pergunta')),
               const SizedBox(width: 8),
-              Text('Questions: ${questions.length}'),
+              Text('Perguntas: ${questions.length}'),
             ]),
             if (questions.isNotEmpty)
               ConstrainedBox(
@@ -96,14 +96,14 @@ class LessonsScreen extends StatelessWidget {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
           ElevatedButton(
               onPressed: () {
                 final lesson = Lesson(title: titleCtrl.text.trim(), content: contentCtrl.text.trim(), difficulty: difficulty.value, questions: questions);
                 provider.add(lesson);
                 Navigator.pop(context);
               },
-              child: const Text('Add'))
+              child: const Text('Adicionar'))
         ],
       )),
     );
@@ -116,7 +116,7 @@ class LessonsScreen extends StatelessWidget {
 
     return Scaffold(
       body: provider.items.isEmpty
-          ? const Center(child: Text('No lessons yet. Add some.'))
+          ? const Center(child: Text('Nenhuma aula ainda. Adicione algumas.'))
           : ListView.builder(
               padding: const EdgeInsets.all(12),
               itemCount: provider.items.length,
@@ -128,7 +128,7 @@ class LessonsScreen extends StatelessWidget {
                     subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(l.content.isEmpty ? 'No details' : l.content),
+                        Text(l.content.isEmpty ? 'Sem detalhes' : l.content),
                         // lastDurationSeconds intentionally not shown in UI anymore
                       ],
                     ),
@@ -138,7 +138,7 @@ class LessonsScreen extends StatelessWidget {
                       // Play button to execute lesson (visible and accessible)
                       IconButton(
                         icon: const Icon(Icons.play_arrow),
-                        tooltip: 'Play lesson',
+                        tooltip: 'Executar aula',
                         onPressed: () {
                           Navigator.push(
                             context,
@@ -161,15 +161,15 @@ class LessonsScreen extends StatelessWidget {
                               await showDialog(
                                 context: context,
                                     builder: (_) => AlertDialog(
-                                    title: const Text('Add Question'),
+                                    title: const Text('Adicionar Pergunta'),
                                     content: SingleChildScrollView(
                                       child: Column(mainAxisSize: MainAxisSize.min, children: [
-                                        TextField(controller: qCtrl, decoration: const InputDecoration(labelText: 'Question')),
-                                        TextField(controller: aCtrl, decoration: const InputDecoration(labelText: 'Answer')),
+                                        TextField(controller: qCtrl, decoration: const InputDecoration(labelText: 'Pergunta')),
+                                        TextField(controller: aCtrl, decoration: const InputDecoration(labelText: 'Resposta')),
                                       ]),
                                     ),
                                     actions: [
-                                      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+                                      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
                                       ElevatedButton(
                                           onPressed: () {
                                             final q = qCtrl.text.trim();
@@ -179,7 +179,7 @@ class LessonsScreen extends StatelessWidget {
                                             }
                                             Navigator.pop(context);
                                           },
-                                          child: const Text('Add'))
+                                          child: const Text('Adicionar'))
                                     ],
                                   ),
                               );
@@ -188,14 +188,14 @@ class LessonsScreen extends StatelessWidget {
                             await showDialog(
                               context: context,
                               builder: (context) => StatefulBuilder(builder: (context, setState) => AlertDialog(
-                                title: const Text('Edit Lesson'),
+                                title: const Text('Editar Aula'),
                                 content: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    TextField(controller: titleCtrl, decoration: const InputDecoration(labelText: 'Title')),
-                                    TextField(controller: contentCtrl, decoration: const InputDecoration(labelText: 'Content')),
+                                    TextField(controller: titleCtrl, decoration: const InputDecoration(labelText: 'Título')),
+                                    TextField(controller: contentCtrl, decoration: const InputDecoration(labelText: 'Conteúdo')),
                                     Row(children: [
-                                      const Text('Difficulty:'),
+                                      const Text('Dificuldade:'),
                                       const SizedBox(width: 8),
                                       Expanded(
                                         child: ValueListenableBuilder<int>(
@@ -206,9 +206,9 @@ class LessonsScreen extends StatelessWidget {
                                     ]),
                                     const SizedBox(height: 8),
                                     Row(children: [
-                                      ElevatedButton.icon(onPressed: () async { await addQ(); setState(() {}); }, icon: const Icon(Icons.add), label: const Text('Add Question')),
+                                      ElevatedButton.icon(onPressed: () async { await addQ(); setState(() {}); }, icon: const Icon(Icons.add), label: const Text('Adicionar Pergunta')),
                                       const SizedBox(width: 8),
-                                      Text('Questions: ${editQuestions.length}'),
+                                      Text('Perguntas: ${editQuestions.length}'),
                                     ]),
                                     if (editQuestions.isNotEmpty)
                                       ConstrainedBox(
@@ -237,7 +237,7 @@ class LessonsScreen extends StatelessWidget {
                                   ],
                                 ),
                                 actions: [
-                                  TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+                                  TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
                                   ElevatedButton(
                                       onPressed: () {
                                         final updated = Lesson(
@@ -250,7 +250,7 @@ class LessonsScreen extends StatelessWidget {
                                         provider.update(idx, updated);
                                         Navigator.pop(context);
                                       },
-                                      child: const Text('Save'))
+                                      child: const Text('Salvar'))
                                 ],
                               )),
                             );
@@ -262,8 +262,8 @@ class LessonsScreen extends StatelessWidget {
                         context: context,
                         builder: (_) => AlertDialog(
                           title: Text(l.title),
-                          content: Text(l.content.isEmpty ? 'No details' : l.content),
-                          actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close'))],
+                          content: Text(l.content.isEmpty ? 'Sem detalhes' : l.content),
+                          actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Fechar'))],
                         ),
                       );
                     },

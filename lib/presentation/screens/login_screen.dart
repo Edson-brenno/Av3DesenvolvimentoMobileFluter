@@ -26,7 +26,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final auth = Provider.of<AuthProvider>(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Sign in')),
+      appBar: AppBar(title: const Text('Login')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Form(
@@ -37,12 +37,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: _emailCtrl,
                 decoration: const InputDecoration(labelText: 'Email'),
                 keyboardType: TextInputType.emailAddress,
-                validator: (v) => (v == null || !v.contains('@')) ? 'Invalid email' : null,
+                validator: (v) => (v == null || !v.contains('@')) ? 'Email errado' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _passCtrl,
-                decoration: const InputDecoration(labelText: 'Password'),
+                decoration: const InputDecoration(labelText: 'Senha'),
                 obscureText: true,
                 validator: (v) => (v == null || v.length < 6) ? 'Min 6 chars' : null,
               ),
@@ -56,16 +56,16 @@ class _LoginScreenState extends State<LoginScreen> {
                           try {
                             await auth.signIn(_emailCtrl.text.trim(), _passCtrl.text);
                           } catch (e) {
-                            messenger.showSnackBar(SnackBar(content: Text('Login failed: $e')));
+                            messenger.showSnackBar(SnackBar(content: Text('Falha no login: $e')));
                           }
                         }
                       },
-                      child: const Text('Sign in'),
+                      child: const Text('Entrar'),
                     ),
               const SizedBox(height: 12),
               TextButton(
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SignupScreen())),
-                child: const Text('Create account'),
+                child: const Text('Criar conta'),
               )
             ],
           ),
